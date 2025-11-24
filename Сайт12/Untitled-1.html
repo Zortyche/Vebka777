@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- Основные SEO мета-теги -->
+  <title>Mountain Guide – Горные походы и восхождения 2024 | Профессиональные гиды</title>
+  <meta name="description" content="✅ Профессиональные горные походы с опытными гидами. Безопасные маршруты, полное снаряжение, лучшие цены 2024. Организуем восхождения для новичков и опытных туристов.">
+  <meta name="keywords" content="горные походы, восхождения, гиды в горы, горный туризм, треккинг, альпинизм, горные маршруты, Mountain Guide">
+  <meta name="author" content="Mountain Guide">
+  
+  <!-- Open Graph -->
+  <meta property="og:title" content="Mountain Guide – Профессиональные горные походы 2024">
+  <meta property="og:description" content="Безопасные горные походы с опытными гидами. Маршруты для любого уровня подготовки.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mountain-guide.ru">
+  <meta property="og:image" content="https://mountain-guide.ru/img/og-image.jpg">
+  <meta property="og:site_name" content="Mountain Guide">
+  
+  <!-- Дополнительные мета-теги -->
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="canonical" href="https://mountain-guide.ru">
+  
+  <!-- Firebase SDK -->
+  <script type="module" id="firebase-init">
+    // Import the functions you need from the SDKs you need
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+    import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut, setPersistence, browserSessionPersistence } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+    import { getFirestore, collection, addDoc, getDocs, query, orderBy, where, Timestamp, doc, getDoc, onSnapshot, updateDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+    import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-storage.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-analytics.js";
+
+    // Your web app's Firebase configuration
+    // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+    const firebaseConfig = {
+      apiKey: "AIzaSyB2U-GKHn1buk-A9BkQ-VRqakEfQnEXz54",
+      authDomain: "mountain-guide-app-46a8d.firebaseapp.com",
+      projectId: "mountain-guide-app-46a8d",
+      storageBucket: "mountain-guide-app-46a8d.firebasestorage.app",
+      messagingSenderId: "875244645856",
+      appId: "1:875244645856:web:5e568637fbe43043c30f85",
+      measurementId: "G-EQKC0QVYDD"
+    };
+
+    // Initialize Firebase
+    try {
+      console.log('🔄 Инициализация Firebase...');
+      
+      const app = initializeApp(firebaseConfig);
+      console.log('✅ Firebase App инициализирован');
+      
+      // Initialize Firebase services
+      const auth = getAuth(app);
+      console.log('✅ Firebase Authentication подключен');
+      
+      const db = getFirestore(app);
+      console.log('✅ Firestore Database подключена');
+      
+      const storage = getStorage(app);
+      console.log('✅ Firebase Storage подключен');
+      
+      const analytics = getAnalytics(app);
+      console.log('✅ Firebase Analytics подключен');
+
+      // Make Firebase available globally
+      window.firebaseApp = app;
+      window.firebaseAuth = auth;
+      window.firebaseDb = db;
+      window.firebaseStorage = storage;
+      window.firebaseAnalytics = analytics;
+      
+      // Auth functions
+      window.createUserWithEmailAndPassword = createUserWithEmailAndPassword;
+      window.signInWithEmailAndPassword = signInWithEmailAndPassword;
+      window.onAuthStateChanged = onAuthStateChanged;
+      window.signOut = signOut;
+      window.setPersistence = setPersistence;
+      window.browserSessionPersistence = browserSessionPersistence;
+      
+      // Firestore functions
+      window.addDoc = addDoc;
+      window.collection = collection;
+      window.getDocs = getDocs;
+      window.query = query;
+      window.orderBy = orderBy;
+      window.where = where;
+      window.doc = doc;
+      window.getDoc = getDoc;
+      window.onSnapshot = onSnapshot;
+      window.updateDoc = updateDoc;
+      window.setDoc = setDoc;
+      window.Timestamp = Timestamp;
+      
+      // Storage functions
+      window.ref = ref;
+      window.uploadBytes = uploadBytes;
+      window.getDownloadURL = getDownloadURL;
+      
+      // Mark Firebase as ready
+      window.firebaseReady = true;
+      console.log('✅ Все сервисы Firebase готовы к использованию');
+      
+      // Dispatch event when Firebase is ready
+      window.dispatchEvent(new Event('firebaseReady'));
+      console.log('✅ Событие firebaseReady отправлено');
+      
+    } catch (error) {
+      console.error('❌ Ошибка инициализации Firebase:', error);
+      console.error('Детали ошибки:', {
+        name: error.name,
+        message: error.message,
+        stack: error.stack
+      });
+      window.firebaseReady = false;
+      window.firebaseError = error;
+    }
+  </script>
+
+  <!-- Preload важных ресурсов -->
+  <link rel="preload" href="img/log.jpg" as="image">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.2.1/flowbite.min.css" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.2.1/flowbite.min.js"></script>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,typography,aspect-ratio,line-clamp"></script>
+  
+  <style>
+    /* Дополнительные стили для компактного header */
+    .logo-section {
+      transition: all 0.3s ease;
+      min-width: 200px;
+    }
+    
+    .logo-compact .logo-icon {
+      transition: all 0.3s ease;
+    }
+    
+    .logo-compact .logo-text {
+      display: none !important;
+    }
+    
+    .logo-compact .logo-full {
+      display: none !important;
+    }
+    
+    .logo-compact .logo-short {
+      display: none !important;
+    }
+    
+    .logo-default .logo-short {
+      display: none;
+    }
+    
+    /* Welcome message styles */
+    .welcome-message {
+      animation: fadeInSlide 0.6s ease-out;
+      margin-left: 8px;
+    }
+    
+    .welcome-text {
+      font-size: 0.95rem;
+      color: #ffffff;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    
+    .welcome-text #welcomeUserName {
+      color: #60a5fa;
+      font-weight: 600;
+      transition: color 0.3s ease;
+    }
+    
+    @keyframes fadeInSlide {
+      from {
+        opacity: 0;
+        transform: translateX(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .welcome-text {
+        font-size: 0.85rem;
+      }
+      
+      .welcome-message {
+        margin-left: 4px;
+      }
+    }
+    
+    /* Shimmer/Glitter animation for logo */
+    .logo-shimmer {
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .logo-shimmer::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(
+        45deg,
+        transparent 30%,
+        rgba(255, 255, 255, 0.4) 50%,
+        transparent 70%
+      );
+      animation: shimmer 2.5s infinite;
+      pointer-events: none;
+      z-index: 1;
+    }
+    
+    @keyframes shimmer {
+      0% {
+        transform: translateX(-100%) translateY(-100%) rotate(45deg);
+      }
+      100% {
+        transform: translateX(100%) translateY(100%) rotate(45deg);
+      }
+    }
+    
+    /* Glitter effect */
+    .logo-glitter {
+      animation: glitter 2s ease-in-out infinite;
+      position: relative;
+    }
+    
+    @keyframes glitter {
+      0%, 100% {
+        box-shadow: 0 0 8px rgba(59, 130, 246, 0.6),
+                    0 0 16px rgba(59, 130, 246, 0.4),
+                    0 0 24px rgba(59, 130, 246, 0.3);
+        transform: scale(1);
+      }
+      50% {
+        box-shadow: 0 0 12px rgba(59, 130, 246, 0.9),
+                    0 0 24px rgba(59, 130, 246, 0.7),
+                    0 0 36px rgba(59, 130, 246, 0.5),
+                    0 0 48px rgba(59, 130, 246, 0.3);
+        transform: scale(1.05);
+      }
+    }
+    
+    /* Pulse effect for extra sparkle */
+    .logo-glitter::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 100%;
+      height: 100%;
+      border-radius: inherit;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, transparent 70%);
+      transform: translate(-50%, -50%);
+      animation: pulse-sparkle 1.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+    
+    @keyframes pulse-sparkle {
+      0%, 100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.8);
+      }
+      50% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.2);
+      }
+    }
+    
+    .user-profile-compact {
+      max-width: 160px;
+      min-width: 140px;
+    }
+    
+    /* Tab styles for Login/Registration */
+    #loginTab, #registerTab {
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    
+    #loginTab:hover, #registerTab:hover {
+      color: #60a5fa !important;
+    }
+    
+    @media (max-width: 768px) {
+      .user-profile-compact {
+        max-width: 140px;
+        min-width: 120px;
+      }
+      
+      .logo-section {
+        min-width: 150px;
+      }
+    }
+  </style>
+</head>
+
+<body class="gradient-bg text-white font-sans min-h-screen">
+
+<header class="relative z-50">
+  <div class="max-w-7xl mx-auto px-4 py-4">
+    <div class="search-container p-3 rounded-2xl w-full">
+      <div class="flex flex-col items-center justify-between space-y-3 md:flex-row md:space-y-0 md:space-x-4">
+         <!-- Логотип -->
+         <div id="logoSection" class="flex items-center space-x-3 logo-section logo-default">
+           <div id="logoIcon" class="w-8 h-8 bg-gradient-to-r from-blue-500 to-blue-700 rounded-lg flex items-center justify-center logo-icon">
+             <span class="text-white font-bold text-sm">MG</span>
+           </div>
+           <span class="text-lg font-bold text-white logo-text logo-full">Mountain Guide</span>
+           <span class="text-lg font-bold text-white logo-text logo-short">MG</span>
+           <!-- Welcome message (показывается после регистрации) -->
+           <div id="welcomeMessage" class="hidden welcome-message">
+             <span class="welcome-text">Добро пожаловать, <span id="welcomeUserName" class="font-semibold text-blue-400"></span>! 👋</span>
+           </div>
+         </div>
+        
+        <!-- Поиск (всегда видим) -->
+        <div class="flex-1 max-w-2xl">
+          <div class="relative">
+            <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
+              <svg class="w-4 h-4 text-blue-400" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd" />
+              </svg>
+            </div>
+            <input type="text" id="simple-search"
+              class="w-full pl-10 pr-4 py-2 bg-gray-800 border border-gray-700 rounded-xl text-white placeholder-gray-400 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-300 text-sm"
+              placeholder="Поиск горных маршрутов и туров...">
+          </div>
+        </div>
+
+        <!-- Кнопки действий -->
+        <div class="flex items-center space-x-3">
+          <!-- Кнопка "Связаться с нами" - компактная версия -->
+          <button onclick="window.location.href='./Untitled-3.html'"
+                  class="px-4 py-2 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white rounded-xl font-semibold transition-all duration-300 btn-glow shadow-lg text-sm whitespace-nowrap">
+            Связаться с нами
+          </button>
+
+          <!-- Placeholder for compact profile controls (compact dropdown will be inserted here) -->
+          <div id="headerControls" class="relative"></div>
+
+          <!-- Login/Registration (скрывается после входа) -->
+          <div id="registrationSection" class="relative">
+            <button id="filterDropdownButton"
+                    class="px-4 py-2 bg-white hover:bg-gray-100 text-gray-900 rounded-xl font-semibold transition-all duration-300 shadow-lg text-sm">
+              Войти/Регистрация
+            </button>
+
+            <div id="registerDropdown"
+                 class="hidden absolute right-0 top-full mt-2 w-72 bg-gray-800 rounded-2xl shadow-2xl p-4 z-50 border border-gray-700">
+              
+              <!-- Tabs для переключения между Login и Registration -->
+              <div class="flex mb-4 border-b border-gray-700">
+                <button id="loginTab" class="flex-1 py-2 text-center text-sm font-semibold text-blue-400 border-b-2 border-blue-500 transition-colors">
+                  Вход
+                </button>
+                <button id="registerTab" class="flex-1 py-2 text-center text-sm font-semibold text-gray-400 hover:text-white transition-colors">
+                  Регистрация
+                </button>
+              </div>
+
+              <!-- Login Form -->
+              <div id="loginFormContainer" class="space-y-3">
+                <h2 class="text-lg font-bold mb-3 text-center text-white">Войти в аккаунт</h2>
+                <form id="loginForm" class="space-y-3">
+                  <input type="email" id="loginEmail" placeholder="📧 Электронная почта" required
+                         class="w-full p-3 bg-gray-700 border border-gray-600 rounded-xl text-white placeholder-gray-400 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-300 text-sm">
+                  <input type="password" id="loginPassword" placeholder="🔒 Пароль" required
+                         class="w-full p-3 bg-gray-700 border border-gray-600 rounded-xl text-white placeholder-gray-400 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-300 text-sm">
+                  <button type="submit"
+                          class="w-full py-3 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white rounded-xl font-semibold transition-all duration-300 btn-glow text-sm">
+                    🔑 Войти
+                  </button>
+                </form>
+              </div>
+
+              <!-- Registration Form -->
+              <div id="registerFormContainer" class="hidden space-y-3">
+                <h2 class="text-lg font-bold mb-3 text-center text-white">Создать аккаунт</h2>
+
+                <div class="flex flex-col items-center mb-3">
+                  <img id="avatarPreview" src="https://via.placeholder.com/150" alt="Avatar Preview"
+                       class="w-16 h-16 rounded-full object-cover border-4 border-blue-500 mb-2">
+                  <label for="avatarUpload"
+                         class="w-full text-center cursor-pointer bg-blue-600 hover:bg-blue-700 rounded-xl py-2 text-xs text-white font-medium transition-colors duration-300">
+                    📸 Выберите аватар
+                  </label>
+                  <input id="avatarUpload" type="file" accept="image/*" class="hidden">
+                </div>
+
+                <form id="registerForm" class="space-y-3">
+                  <input type="text" id="firstName" placeholder="👤 Имя" required
+                         class="w-full p-3 bg-gray-700 border border-gray-600 rounded-xl text-white placeholder-gray-400 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-300 text-sm">
+                  <input type="text" id="lastName" placeholder="👥 Фамилия" required
+                         class="w-full p-3 bg-gray-700 border border-gray-600 rounded-xl text-white placeholder-gray-400 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-300 text-sm">
+                  <input type="email" id="email" placeholder="📧 Электронная почта" required
+                         class="w-full p-3 bg-gray-700 border border-gray-600 rounded-xl text-white placeholder-gray-400 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-300 text-sm">
+                  <input type="password" id="password" placeholder="🔒 Пароль" required
+                         class="w-full p-3 bg-gray-700 border border-gray-600 rounded-xl text-white placeholder-gray-400 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-300 text-sm">
+                  <input type="password" id="confirmPassword" placeholder="✅ Подтвердите пароль" required
+                         class="w-full p-3 bg-gray-700 border border-gray-600 rounded-xl text-white placeholder-gray-400 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-300 text-sm">
+                  <button type="submit"
+                          class="w-full py-3 bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white rounded-xl font-semibold transition-all duration-300 btn-glow text-sm">
+                    🚀 Зарегистрироваться
+                  </button>
+                </form>
+              </div>
+            </div> 
+          </div> 
+        </div> 
+      </div> 
+    </div>
+  </div>
+</header>
+
+<!-- Остальной код без изменений -->
+<main class="relative z-10">
+  <!-- Герой секция с улучшенным дизайном -->
+  <section class="relative py-20 px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div class="slideshow-container floating-element">
+          <img id="slideshow" src="./img/log.jpg" alt="Горный пейзаж" 
+               class="w-full h-96 object-cover transition-opacity duration-1000 relative z-0">
+        </div>
+
+        <div class="space-y-8">
+          <div>
+            <h1 class="text-5xl lg:text-6xl font-bold leading-tight">
+              <span class="text-gradient">Всегда мечтал</span><br>
+              <span class="text-white">попасть в горы?</span>
+            </h1>
+            <div class="w-24 h-2 bg-gradient-to-r from-blue-500 to-blue-700 rounded-full mt-4"></div>
+          </div>
+          
+          <div class="space-y-6">
+            <p class="text-xl text-gray-300 leading-relaxed">
+              🌄 Мы приглашаем тебя в мир приключений, где воздух чист, а сердце наполняется вдохновением. Почувствуй, как солнце поднимается над вершинами, услышишь, как ветер шепчет между скалами.
+            </p>
+            <p class="text-xl text-gray-300 leading-relaxed">
+              ⛰️ Горы — это не просто пейзаж. Это место силы, где ты находишь себя, освобождаешься от повседневности и наполняешься энергией природы.
+            </p>
+          </div>
+          
+          <!-- Призывы к действию -->
+          <div class="flex flex-col sm:flex-row gap-4 pt-4">
+            <a href="Untitled-2.html"
+               class="inline-flex items-center justify-center px-8 py-4 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white rounded-xl font-semibold text-lg transition-all duration-300 btn-glow shadow-lg">
+              🚀 Начни путешествие
+              <svg class="ml-3 w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"></path>
+              </svg>
+            </a>
+            <a href="Untitled-4.html"
+               class="inline-flex items-center justify-center px-8 py-4 bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 text-white rounded-xl font-semibold text-lg transition-all duration-300 btn-glow shadow-lg">
+              🗺️ Подробнее о маршрутах
+              <svg class="ml-3 w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Статистика с красивыми карточками -->
+  <section class="py-16 px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl font-bold mb-4">Наши достижения</h2>
+        <p class="text-xl text-gray-400 max-w-2xl mx-auto">Более 10 лет мы создаем незабываемые горные приключения для наших клиентов</p>
+      </div>
+      
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="stat-card card-hover rounded-2xl p-8 text-center">
+          <div class="text-5xl font-bold text-blue-400 mb-4">1M+</div>
+          <div class="text-xl font-semibold text-white">Счастливых путешественников</div>
+          <p class="text-gray-400 mt-2">Присоединились к нашим приключениям</p>
+        </div>
+        
+        <div class="stat-card card-hover rounded-2xl p-8 text-center">
+          <div class="text-5xl font-bold text-green-400 mb-4">10K+</div>
+          <div class="text-xl font-semibold text-white">Положительных отзывов</div>
+          <p class="text-gray-400 mt-2">Довольных клиентов рекомендуют нас</p>
+        </div>
+        
+        <div class="stat-card card-hover rounded-2xl p-8 text-center">
+          <div class="text-5xl font-bold text-purple-400 mb-4">45+</div>
+          <div class="text-xl font-semibold text-white">Незабываемых маршрутов</div>
+          <p class="text-gray-400 mt-2">Разработанных профессиональными гидами</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Зарегистрированные пользователи (удален по запросу) -->
+
+  <!-- Анимированные преимущества -->
+  <section class="py-20 px-6 bg-gradient-to-b from-gray-900/50 to-gray-900/20">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl font-bold mb-4">Наши преимущества</h2>
+        <p class="text-xl text-gray-400 max-w-2xl mx-auto">Почему тысячи туристов выбирают именно нас</p>
+      </div>
+      
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <!-- Профессиональные гиды -->
+        <div class="scroll-animate stat-card card-hover rounded-2xl p-8 text-center delay-100">
+          <div class="feature-icon mx-auto">
+            <span class="text-2xl">🏔️</span>
+          </div>
+          <h3 class="text-2xl font-bold text-white mb-4">Профессиональные гиды</h3>
+          <p class="text-gray-300 leading-relaxed">
+            Наши инструкторы имеют сертификаты международного образца и многолетний опыт работы в горах
+          </p>
+        </div>
+        
+        <!-- Маршруты для любого уровня -->
+        <div class="scroll-animate stat-card card-hover rounded-2xl p-8 text-center delay-200">
+          <div class="feature-icon mx-auto">
+            <span class="text-2xl">🎯</span>
+          </div>
+          <h3 class="text-2xl font-bold text-white mb-4">Маршруты для любого уровня</h3>
+          <p class="text-gray-300 leading-relaxed">
+            От легких прогулочных троп для новичков до сложных восхождений для опытных альпинистов
+          </p>
+        </div>
+        
+        <!-- Безопасность прежде всего -->
+        <div class="scroll-animate stat-card card-hover rounded-2xl p-8 text-center delay-300">
+          <div class="feature-icon mx-auto">
+            <span class="text-2xl">🛡️</span>
+          </div>
+          <h3 class="text-2xl font-bold text-white mb-4">Безопасность прежде всего</h3>
+          <p class="text-gray-300 leading-relaxed">
+            Все маршруты тщательно проработаны, оборудование регулярно проверяется
+          </p>
+        </div>
+        
+        <!-- Лучшее соотношение цены -->
+        <div class="scroll-animate stat-card card-hover rounded-2xl p-8 text-center delay-400">
+          <div class="feature-icon mx-auto">
+            <span class="text-2xl">💰</span>
+          </div>
+          <h3 class="text-2xl font-bold text-white mb-4">Лучшее соотношение цены</h3>
+          <p class="text-gray-300 leading-relaxed">
+            Прозрачная система ценообразования без скрытых платежей
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Красивый футер -->
+<footer class="bg-gray-900 border-t border-gray-800 py-12">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center">
+      <div class="w-16 h-16 bg-gradient-to-r from-blue-500 to-blue-700 rounded-2xl flex items-center justify-center mx-auto mb-6">
+        <span class="text-white font-bold text-2xl">MG</span>
+      </div>
+      <p class="text-gray-400 text-lg">&copy; 2024 Mountain Guide. Все права защищены.</p>
+      <p class="text-gray-500 mt-2">Профессиональные горные походы и восхождения</p>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html> 

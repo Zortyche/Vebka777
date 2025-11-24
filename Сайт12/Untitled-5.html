@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- SEO мета-теги -->
+  <title>Mountain Guide – Бронирование горного тура | Заявка на приключение</title>
+  <meta name="description" content="Забронируйте свой горный тур с Mountain Guide. Индивидуальные и групповые походы, эксклюзивные маршруты. Профессиональные гиды, полная экипировка и безопасность.">
+  <meta name="keywords" content="бронирование горного тура, заявка на поход, горный тур, забронировать восхождение, Mountain Guide бронирование">
+  <meta name="author" content="Mountain Guide">
+  
+  <!-- Open Graph -->
+  <meta property="og:title" content="Mountain Guide – Бронирование горного тура">
+  <meta property="og:description" content="Забронируйте свой горный тур с профессиональными гидами. Индивидуальные и групповые походы по лучшим маршрутам.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mountain-guide.ru/booking">
+  <meta property="og:image" content="https://mountain-guide.ru/images/booking-og-image.jpg">
+  <meta property="og:site_name" content="Mountain Guide">
+  <meta property="og:locale" content="ru_RU">
+  
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Mountain Guide – Бронирование горного тура">
+  <meta name="twitter:description" content="Забронируйте свой горный тур с профессиональными гидами">
+  <meta name="twitter:image" content="https://mountain-guide.ru/images/booking-twitter-image.jpg">
+  <meta name="twitter:site" content="@mountain_guide">
+  
+  <!-- Дополнительные мета-теги -->
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="msapplication-TileColor" content="#0f172a">
+  
+  <link rel="canonical" href="https://mountain-guide.ru/booking">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  
+  <!-- Firebase SDK -->
+  <script type="module" id="firebase-init">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+    import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut, setPersistence, browserSessionPersistence } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+    import { getFirestore, collection, addDoc, getDocs, query, orderBy, where, Timestamp, doc, getDoc, onSnapshot, updateDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+    import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-storage.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-analytics.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyB2U-GKHn1buk-A9BkQ-VRqakEfQnEXz54",
+      authDomain: "mountain-guide-app-46a8d.firebaseapp.com",
+      projectId: "mountain-guide-app-46a8d",
+      storageBucket: "mountain-guide-app-46a8d.firebasestorage.app",
+      messagingSenderId: "875244645856",
+      appId: "1:875244645856:web:5e568637fbe43043c30f85",
+      measurementId: "G-EQKC0QVYDD"
+    };
+
+    try {
+      const app = initializeApp(firebaseConfig);
+      const auth = getAuth(app);
+      const db = getFirestore(app);
+      const storage = getStorage(app);
+      const analytics = getAnalytics(app);
+
+      window.firebaseApp = app;
+      window.firebaseAuth = auth;
+      window.firebaseDb = db;
+      window.firebaseStorage = storage;
+      window.firebaseAnalytics = analytics;
+
+      window.createUserWithEmailAndPassword = createUserWithEmailAndPassword;
+      window.signInWithEmailAndPassword = signInWithEmailAndPassword;
+      window.onAuthStateChanged = onAuthStateChanged;
+      window.signOut = signOut;
+      window.setPersistence = setPersistence;
+      window.browserSessionPersistence = browserSessionPersistence;
+
+      window.addDoc = addDoc;
+      window.collection = collection;
+      window.getDocs = getDocs;
+      window.query = query;
+      window.orderBy = orderBy;
+      window.where = where;
+      window.doc = doc;
+      window.getDoc = getDoc;
+      window.onSnapshot = onSnapshot;
+      window.updateDoc = updateDoc;
+      window.setDoc = setDoc;
+      window.Timestamp = Timestamp;
+
+      window.ref = ref;
+      window.uploadBytes = uploadBytes;
+      window.getDownloadURL = getDownloadURL;
+
+      window.firebaseReady = true;
+      window.dispatchEvent(new Event('firebaseReady'));
+    } catch (error) {
+      console.error('Ошибка инициализации Firebase:', error);
+      window.firebaseReady = false;
+    }
+  </script>
+ 
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.2.1/flowbite.min.css" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.2.1/flowbite.min.js"></script>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,typography,aspect-ratio,line-clamp"></script>
+</head>
+
+<body class="gradient-bg text-white font-sans min-h-screen">
+  <!-- Home Button -->
+  <a href="Untitled-1.html" class="home-button">← Главная</a>
+  
+  <div class="flex flex-col lg:flex-row min-h-screen">
+    <!-- Видео секция с улучшенным дизайном -->
+    <div class="lg:w-1/2 video-section relative overflow-hidden">
+      <video src="Video/back1.MOV" autoplay muted loop playsinline class="w-full h-full object-cover"></video>
+      
+      <!-- Градиентный оверлей для лучшей читаемости -->
+      <div class="absolute inset-0 bg-gradient-to-br from-gray-900/80 via-gray-900/60 to-blue-900/70 z-10"></div>
+      
+      <!-- Контент поверх видео -->
+      <div class="absolute inset-0 flex flex-col items-center justify-center z-20 p-8 lg:p-12">
+        <!-- Логотип и название -->
+        <div class="text-center mb-12">
+          <div class="w-24 h-24 bg-gradient-to-r from-blue-500 to-blue-700 rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-2xl floating-element">
+            <span class="text-white font-bold text-4xl">MG</span>
+          </div>
+          <h1 class="text-5xl lg:text-7xl font-bold mb-4">
+            <span class="text-gradient">Mountain</span>
+            <span class="text-white">Guide</span>
+          </h1>
+          <div class="w-32 h-1 bg-gradient-to-r from-blue-500 to-blue-700 rounded-full mx-auto mb-8"></div>
+        </div>
+        
+        <!-- Ключевые преимущества -->
+        <div class="w-full max-w-md space-y-6">
+          <div class="card-gradient rounded-2xl p-6 backdrop-blur-sm border border-white/10">
+            <div class="flex items-center space-x-4">
+              <div class="w-12 h-12 bg-blue-600 rounded-xl flex items-center justify-center flex-shrink-0">
+                <span class="text-2xl">🏔️</span>
+              </div>
+              <div>
+                <h3 class="text-lg font-bold text-white">Профессиональные гиды</h3>
+                <p class="text-sm text-gray-300">Опыт работы 10+ лет</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="card-gradient rounded-2xl p-6 backdrop-blur-sm border border-white/10">
+            <div class="flex items-center space-x-4">
+              <div class="w-12 h-12 bg-green-600 rounded-xl flex items-center justify-center flex-shrink-0">
+                <span class="text-2xl">🛡️</span>
+              </div>
+              <div>
+                <h3 class="text-lg font-bold text-white">Безопасность</h3>
+                <p class="text-sm text-gray-300">Полная экипировка включена</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="card-gradient rounded-2xl p-6 backdrop-blur-sm border border-white/10">
+            <div class="flex items-center space-x-4">
+              <div class="w-12 h-12 bg-purple-600 rounded-xl flex items-center justify-center flex-shrink-0">
+                <span class="text-2xl">⭐</span>
+              </div>
+              <div>
+                <h3 class="text-lg font-bold text-white">Лучшие маршруты</h3>
+                <p class="text-sm text-gray-300">45+ проверенных троп</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Декоративные элементы -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex space-x-2">
+          <div class="w-2 h-2 bg-blue-500 rounded-full pulse-dot"></div>
+          <div class="w-2 h-2 bg-blue-400 rounded-full pulse-dot" style="animation-delay: 0.3s;"></div>
+          <div class="w-2 h-2 bg-blue-300 rounded-full pulse-dot" style="animation-delay: 0.6s;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Форма бронирования -->
+    <div class="lg:w-1/2 flex items-center justify-center p-8 lg:p-12">
+      <div class="form-gradient rounded-3xl p-8 lg:p-12 w-full max-w-2xl scroll-animate">
+        <div class="text-center mb-8">
+          <div class="w-20 h-20 bg-gradient-to-r from-blue-500 to-blue-700 rounded-2xl flex items-center justify-center mx-auto mb-6">
+            <span class="text-white text-3xl">🏔️</span>
+          </div>
+          <h2 class="text-3xl lg:text-4xl font-bold mb-4">
+            <span class="text-white">Забронируйте тур</span>
+          </h2>
+          <p class="text-lg text-gray-300 leading-relaxed">
+            Мы помогаем открыть настоящую силу природы и испытать эмоции, которые дарят только горы.  
+            Наши туры созданы для тех, кто ищет вдохновение, приключения и гармонию с миром.
+          </p>
+        </div>
+
+        <form class="booking-form space-y-6" id="bookingForm">
+          <!-- Имя -->
+          <div class="form-element delay-100">
+            <label for="firstName" class="block text-lg font-semibold text-white mb-3 flex items-center">
+              <span class="w-8 h-8 bg-blue-500 rounded-lg flex items-center justify-center mr-3">
+                <span class="text-white">👤</span>
+              </span>
+              Имя
+            </label>
+            <input type="text" id="firstName" name="firstName" required 
+                   class="w-full p-4 bg-gray-800 border border-gray-700 rounded-xl text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-300 input-glow"
+                   placeholder="Введите ваше имя">
+          </div>
+
+          <!-- Фамилия -->
+          <div class="form-element delay-200">
+            <label for="lastName" class="block text-lg font-semibold text-white mb-3 flex items-center">
+              <span class="w-8 h-8 bg-green-500 rounded-lg flex items-center justify-center mr-3">
+                <span class="text-white">👥</span>
+              </span>
+              Фамилия
+            </label>
+            <input type="text" id="lastName" name="lastName" required 
+                   class="w-full p-4 bg-gray-800 border border-gray-700 rounded-xl text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-300 input-glow"
+                   placeholder="Введите вашу фамилию">
+          </div>
+
+          <!-- Email -->
+          <div class="form-element delay-300">
+            <label for="email" class="block text-lg font-semibold text-white mb-3 flex items-center">
+              <span class="w-8 h-8 bg-purple-500 rounded-lg flex items-center justify-center mr-3">
+                <span class="text-white">📧</span>
+              </span>
+              Email
+            </label>
+            <input type="email" id="email" name="email" required 
+                   class="w-full p-4 bg-gray-800 border border-gray-700 rounded-xl text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-300 input-glow"
+                   placeholder="example@mail.com">
+          </div>
+
+          <!-- Тип отдыха -->
+          <div class="form-element delay-400">
+            <label for="tourType" class="block text-lg font-semibold text-white mb-3 flex items-center">
+              <span class="w-8 h-8 bg-blue-500 rounded-lg flex items-center justify-center mr-3">
+                <span class="text-white">🏕️</span>
+              </span>
+              Тип отдыха
+            </label>
+            <select id="tourType" name="tourType" required 
+                    class="w-full p-4 bg-gray-800 border border-gray-700 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-300 input-glow">
+              <option value="" disabled selected class="text-gray-400">🎯 Выберите тип отдыха</option>
+              <option value="solo" class="text-gray-900">🧘‍♂️ Одиночка</option>
+              <option value="group" class="text-gray-900">👥 Для компании</option>
+              <option value="exclusive" class="text-gray-900">⭐ Эксклюзивный тур</option>
+            </select>
+          </div>
+
+          <!-- Размер группы (появляется динамически) -->
+          <div id="groupSizeContainer" class="group-toggle form-element">
+            <label for="groupSize" class="block text-lg font-semibold text-white mb-3 flex items-center">
+              <span class="w-8 h-8 bg-red-500 rounded-lg flex items-center justify-center mr-3">
+                <span class="text-white">👨‍👩‍👧‍👦</span>
+              </span>
+              Размер группы
+            </label>
+            <input type="number" id="groupSize" name="groupSize" min="2" max="50"
+                   class="w-full p-4 bg-gray-800 border border-gray-700 rounded-xl text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-300 input-glow"
+                   placeholder="Сколько человек в компании?">
+          </div>
+
+          <!-- Кнопка отправки -->
+          <div class="form-element delay-500 pt-4">
+            <button type="submit" 
+                    class="w-full py-4 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white rounded-2xl font-bold text-lg transition-all duration-300 btn-glow">
+              🚀 Забронировать приключение
+            </button>
+          </div>
+        </form>
+
+        <!-- Дополнительная информация -->
+        <div class="mt-8 text-center">
+          <p class="text-gray-400 text-sm">
+            🔒 Ваши данные защищены. Мы не передаем информацию третьим лицам.
+          </p>
+          <div class="flex justify-center space-x-2 mt-4">
+            <div class="w-2 h-2 bg-blue-500 rounded-full pulse-dot"></div>
+            <div class="w-2 h-2 bg-blue-600 rounded-full pulse-dot" style="animation-delay: 0.3s;"></div>
+            <div class="w-2 h-2 bg-blue-700 rounded-full pulse-dot" style="animation-delay: 0.6s;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

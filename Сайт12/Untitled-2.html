@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- SEO мета-теги -->
+  <title>Mountain Guide – Горные туры и приключения | Восхождения и походы</title>
+  <meta name="description" content="Профессиональные горные туры и восхождения. Индивидуальные и групповые походы в горы с опытными гидами. Безопасные приключения для новичков и профессионалов.">
+  <meta name="keywords" content="горные туры, восхождения, походы в горах, гиды в горах, горные приключения, альпинизм, треккинг">
+  <meta name="author" content="Mountain Guide">
+  
+  <!-- Open Graph -->
+  <meta property="og:title" content="Mountain Guide – Горные туры и приключения">
+  <meta property="og:description" content="Профессиональные горные туры и восхождения с опытными гидами. Безопасные приключения для всех уровней подготовки.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mountain-guide.ru">
+  <meta property="og:image" content="https://mountain-guide.ru/images/og-image.jpg">
+  <meta property="og:site_name" content="Mountain Guide">
+  <meta property="og:locale" content="ru_RU">
+  
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Mountain Guide – Горные туры и приключения">
+  <meta name="twitter:description" content="Профессиональные горные туры и восхождения с опытными гидами">
+  <meta name="twitter:image" content="https://mountain-guide.ru/images/twitter-image.jpg">
+  <meta name="twitter:site" content="@mountain_guide">
+  
+  <!-- Дополнительные мета-теги -->
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="msapplication-TileColor" content="#0f172a">
+  
+  <!-- Каноническая ссылка -->
+  <link rel="canonical" href="https://mountain-guide.ru">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.2.1/flowbite.min.css" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.2.1/flowbite.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/datepicker.min.js"></script>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,typography,aspect-ratio,line-clamp"></script>
+  
+  <style>
+    /* Кастомные стили для красивого оформления */
+    .gradient-bg {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+      min-height: 100vh;
+    }
+    
+    .hero-gradient {
+      background: linear-gradient(135deg, #1e40af 0%, #3b82f6 50%, #60a5fa 100%);
+    }
+    
+    .card-gradient {
+      background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    
+    .price-gradient {
+      background: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%);
+    }
+    
+    .feature-icon {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      border-radius: 50%;
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    
+    .btn-glow {
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+    
+    .btn-glow::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: left 0.5s;
+    }
+    
+    .btn-glow:hover::before {
+      left: 100%;
+    }
+    
+    .card-hover {
+      transition: all 0.3s ease;
+      transform: translateY(0);
+    }
+    
+    .card-hover:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+    }
+    
+    .floating-element {
+      animation: float 6s ease-in-out infinite;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-15px); }
+    }
+    
+    .text-gradient {
+      background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 50%, #1e40af 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .section-divider {
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #3b82f6, transparent);
+      margin: 4rem auto;
+      max-width: 200px;
+    }
+    
+    .pulse-dot {
+      animation: pulse 2s infinite;
+    }
+    
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+  </style>
+</head>
+
+<body class="gradient-bg text-white font-sans">
+
+<!-- Герой секция -->
+<section id="intro" class="relative py-20 px-6">
+  <div class="max-w-4xl mx-auto text-center">
+    <!-- Декоративные элементы -->
+    <div class="absolute top-10 left-10 w-4 h-4 bg-blue-500 rounded-full pulse-dot floating-element"></div>
+    <div class="absolute top-20 right-20 w-3 h-3 bg-green-500 rounded-full pulse-dot floating-element" style="animation-delay: 1s;"></div>
+    <div class="absolute bottom-20 left-1/4 w-2 h-2 bg-purple-500 rounded-full pulse-dot floating-element" style="animation-delay: 2s;"></div>
+    
+    <h1 class="mb-8 text-5xl lg:text-6xl font-bold leading-tight">
+      <span class="text-gradient">Начни своё</span><br>
+      <span class="text-white">горное приключение</span>
+    </h1>
+    
+    <div class="w-32 h-1 bg-gradient-to-r from-blue-500 to-blue-700 rounded-full mx-auto mb-8"></div>
+    
+    <p class="mb-12 text-xl lg:text-2xl text-gray-300 leading-relaxed max-w-3xl mx-auto">
+      🌄 Мы знаем, как вдохновляют горы: свежий воздух, свободные просторы, вызов и удовлетворение от покорения вершины. Присоединяйтесь к нам и откройте для себя новые горизонты.
+    </p>
+    
+    <!-- Декоративная иконка -->
+    <div class="floating-element mb-12">
+      <div class="w-20 h-20 bg-gradient-to-r from-blue-500 to-blue-700 rounded-2xl flex items-center justify-center mx-auto">
+        <span class="text-white text-2xl">🏔️</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Карточки с тарифами -->
+<section id="plans" class="py-16 px-6">
+  <div class="max-w-7xl mx-auto">
+    <div class="grid lg:grid-cols-3 gap-8">
+      <!-- Карточка 1: Для одиночки -->
+      <div class="card-gradient card-hover rounded-3xl p-8 relative overflow-hidden">
+        <!-- Декоративный элемент -->
+        <div class="absolute top-0 right-0 w-32 h-32 bg-blue-500/10 rounded-full -translate-y-16 translate-x-16"></div>
+        
+        <div class="relative z-10">
+          <div class="text-center mb-6">
+            <div class="w-16 h-16 bg-gradient-to-r from-blue-500 to-blue-700 rounded-2xl flex items-center justify-center mx-auto mb-4">
+              <span class="text-white text-2xl">🧘‍♂️</span>
+            </div>
+            <h3 class="text-2xl font-bold text-white mb-3">Для одиночки</h3>
+            <p class="text-gray-300 leading-relaxed">
+              Отправляйтесь на встречу с собой: тишина под звёздами, покой рассвета, свобода выбора каждого шага. Мы обеспечим всё необходимое.
+            </p>
+          </div>
+          
+          <div class="text-center my-8">
+            <div class="price-gradient inline-flex items-baseline px-6 py-3 rounded-2xl mb-4">
+              <span class="text-4xl font-bold text-white">5000 ₽</span>
+              <span class="text-blue-100 ml-2">/ всё включено</span>
+            </div>
+          </div>
+          
+          <ul class="space-y-4 mb-8">
+            <li class="flex items-start space-x-3">
+              <div class="feature-icon">
+                <svg class="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                </svg>
+              </div>
+              <span class="text-gray-300">Подбор комфортного жилья</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <div class="feature-icon">
+                <svg class="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                </svg>
+              </div>
+              <span class="text-gray-300">Индивидуальная карта маршрута</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <div class="feature-icon">
+                <svg class="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                </svg>
+              </div>
+              <span class="text-gray-300">Полный комплект снаряжения</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <div class="feature-icon">
+                <svg class="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                </svg>
+              </div>
+              <span class="text-gray-300">Сопровождение к стартовому пункту</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <div class="feature-icon">
+                <svg class="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                </svg>
+              </div>
+              <span class="text-gray-300">Встреча на финише и трансфер обратно</span>
+            </li>
+          </ul>
+          
+          <button class="w-full py-4 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white rounded-2xl font-semibold transition-all duration-300 btn-glow book-btn" data-plan="Для одиночки">
+            🚀 Забронировать
+          </button>
+        </div>
+      </div>
+
+      <!-- Карточка 2: Для компании -->
+      <div class="card-gradient card-hover rounded-3xl p-8 relative overflow-hidden">
+        <!-- Декоративный элемент -->
+        <div class="absolute top-0 right-0 w-32 h-32 bg-green-500/10 rounded-full -translate-y-16 translate-x-16"></div>
+        
+        <div class="relative z-10">
+          <div class="text-center mb-6">
+            <div class="w-16 h-16 bg-gradient-to-r from-green-500 to-green-700 rounded-2xl flex items-center justify-center mx-auto mb-4">
+              <span class="text-white text-2xl">👥</span>
+            </div>
+            <h3 class="text-2xl font-bold text-white mb-3">Для компании</h3>
+            <p class="text-gray-300 leading-relaxed">
+              Весёлое и дружное приключение — идеальный выбор, если хотите вместе делиться впечатлениями, мотивировать друг друга и создавать незабываемые моменты.
+            </p>
+          </div>
+          
+          <div class="text-center my-8">
+            <div class="bg-gradient-to-r from-green-500 to-green-700 inline-flex items-baseline px-6 py-3 rounded-2xl mb-4">
+              <span class="text-4xl font-bold text-white">5000 ₽</span>
+              <span class="text-green-100 ml-2">/ человек</span>
+            </div>
+          </div>
+          
+          <ul class="space-y-4 mb-8">
+            <li class="flex items-start space-x-3">
+              <div class="feature-icon" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%);">
+                <svg class="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                </svg>
+              </div>
+              <span class="text-gray-300">Совместный подбор жилья</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <div class="feature-icon" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%);">
+                <svg class="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                </svg>
+              </div>
+              <span class="text-gray-300">Поддержка и сопровождение группы</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <div class="feature-icon" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%);">
+                <svg class="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                </svg>
+              </div>
+              <span class="text-gray-300">Лучшие панорамные маршруты</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <div class="feature-icon" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%);">
+                <svg class="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                </svg>
+              </div>
+              <span class="text-gray-300">Снаряжение для всей команды</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <div class="feature-icon" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%);">
+                <svg class="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                </svg>
+              </div>
+              <span class="text-gray-300">Подъём к вершине и торжественный финиш</span>
+            </li>
+          </ul>
+          
+          <button class="w-full py-4 bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 text-white rounded-2xl font-semibold transition-all duration-300 btn-glow book-btn" data-plan="Для компании">
+            👥 Забронировать
+          </button>
+        </div>
+      </div>
+
+      <!-- Карточка 3: Эксклюзивный тур -->
+      <div class="card-gradient card-hover rounded-3xl p-8 relative overflow-hidden">
+        <!-- Декоративный элемент -->
+        <div class="absolute top-0 right-0 w-32 h-32 bg-purple-500/10 rounded-full -translate-y-16 translate-x-16"></div>
+        
+        <div class="relative z-10">
+          <div class="text-center mb-6">
+            <div class="w-16 h-16 bg-gradient-to-r from-purple-500 to-purple-700 rounded-2xl flex items-center justify-center mx-auto mb-4">
+              <span class="text-white text-2xl">⭐</span>
+            </div>
+            <h3 class="text-2xl font-bold text-white mb-3">Эксклюзивный тур</h3>
+            <p class="text-gray-300 leading-relaxed">
+              Вам нужен особый маршрут? Мы создадим уникальную программу с VIP-комфортом. Когда хочется больше, чем просто поход.
+            </p>
+          </div>
+          
+          <div class="text-center my-8">
+            <div class="bg-gradient-to-r from-purple-500 to-purple-700 inline-flex items-baseline px-6 py-3 rounded-2xl mb-4">
+              <span class="text-4xl font-bold text-white">12000 ₽</span>
+              <span class="text-purple-100 ml-2">/ всё включено</span>
+            </div>
+          </div>
+          
+          <ul class="space-y-4 mb-8">
+            <li class="flex items-start space-x-3">
+              <div class="feature-icon" style="background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);">
+                <svg class="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                </svg>
+              </div>
+              <span class="text-gray-300">Вертолёт до старта</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <div class="feature-icon" style="background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);">
+                <svg class="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                </svg>
+              </div>
+              <span class="text-gray-300">Рассвет и финиш на вершине</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <div class="feature-icon" style="background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);">
+                <svg class="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                </svg>
+              </div>
+              <span class="text-gray-300">Профессиональная фотосессия</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <div class="feature-icon" style="background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);">
+                <svg class="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                </svg>
+              </div>
+              <span class="text-gray-300">Гуру-гид с опытом 20+ туров</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <div class="feature-icon" style="background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);">
+                <svg class="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                </svg>
+              </div>
+              <span class="text-gray-300">Все удобства и VIP-сервис</span>
+            </li>
+          </ul>
+          
+          <button class="w-full py-4 bg-gradient-to-r from-purple-600 to-purple-700 hover:from-purple-700 hover:to-purple-800 text-white rounded-2xl font-semibold transition-all duration-300 btn-glow book-btn" data-plan="Эксклюзивный тур">
+            ⭐ Забронировать
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Разделитель -->
+<div class="section-divider"></div>
+
+<!-- Секция "О нас" -->
+<section id="about" class="py-16 px-6">
+  <div class="max-w-4xl mx-auto text-center">
+    <h2 class="mb-8 text-4xl lg:text-5xl font-bold">
+      <span class="text-gradient">О нашей</span>
+      <span class="text-white">команде</span>
+    </h2>
+    
+    <div class="w-24 h-1 bg-gradient-to-r from-blue-500 to-blue-700 rounded-full mx-auto mb-12"></div>
+    
+    <div class="card-gradient rounded-3xl p-8 lg:p-12">
+      <p class="text-xl lg:text-2xl text-gray-300 leading-relaxed mb-6">
+        🏔️ Мы — команда страстных путешественников и гидов, объездивших множество горных хребтов по всему миру.
+      </p>
+      <p class="text-xl lg:text-2xl text-gray-300 leading-relaxed">
+        💫 Наша миссия: показать вам красоту природы, помочь ощутить её мощь и гармонию, и сделать ваше путешествие безопасным, вдохновляющим и незабываемым.
+      </p>
+    </div>
+    
+    <!-- Декоративные элементы -->
+    <div class="flex justify-center space-x-4 mt-12">
+      <div class="w-3 h-3 bg-blue-500 rounded-full pulse-dot"></div>
+      <div class="w-3 h-3 bg-green-500 rounded-full pulse-dot" style="animation-delay: 0.5s;"></div>
+      <div class="w-3 h-3 bg-purple-500 rounded-full pulse-dot" style="animation-delay: 1s;"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Футер -->
+<footer class="bg-gray-900 border-t border-gray-800 py-12">
+  <div class="max-w-7xl mx-auto px-6 text-center">
+    <div class="w-16 h-16 bg-gradient-to-r from-blue-500 to-blue-700 rounded-2xl flex items-center justify-center mx-auto mb-6">
+      <span class="text-white font-bold text-2xl">MG</span>
+    </div>
+    <p class="text-gray-400 text-lg">&copy; 2024 Mountain Guide. Все права защищены.</p>
+    <p class="text-gray-500 mt-2">Профессиональные горные походы и восхождения</p>
+  </div>
+</footer>
+
+<script>
+  // Функция для перехода на страницу бронирования
+  function redirectToBooking(plan) {
+    // Сохраняем выбранный план в localStorage
+    localStorage.setItem('selectedPlan', plan);
+    
+    // Оптимизированный переход на страницу бронирования
+    // Используем относительный путь для работы у всех пользователей
+    window.location.href = 'Untitled-5.html';
+  }
+
+  // Добавляем обработчики событий для всех кнопок бронирования
+  document.addEventListener('DOMContentLoaded', function() {
+    const bookButtons = document.querySelectorAll('.book-btn');
+    
+    bookButtons.forEach(button => {
+      button.addEventListener('click', function() {
+        const plan = this.getAttribute('data-plan');
+        redirectToBooking(plan);
+      });
+    });
+  });
+</script>
+
+</body>
+</html>
